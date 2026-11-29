@@ -1,0 +1,25 @@
+{
+  "loop": "kinz-upkeep",
+  "run_url": "https://claude.ai/code/session_01FRg7pFFxhpi1ejrmE2uKFa",
+  "started": "2026-11-29T00:46:40Z",
+  "ended": "2026-11-29T00:49:20Z",
+  "status": "success",
+  "prs_opened": 0,
+  "prs_merged": 9,
+  "prs_closed": 1,
+  "tests_added": 0,
+  "repos_touched": ["kinz-margin-guardian-pipeline", "Next.js-SaaS", "feed-quality-gate", "kinz-competitor-intelligence"],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/19",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/20",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/22",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/23",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/24",
+    "https://github.com/Kinz-org/Next.js-SaaS/pull/46",
+    "https://github.com/Kinz-org/Next.js-SaaS/pull/37",
+    "https://github.com/Kinz-org/feed-quality-gate/pull/13",
+    "https://github.com/Kinz-org/kinz-competitor-intelligence/pull/11"
+  ],
+  "summary": "Merging works again (via the GitHub MCP merge tool): merged margin-guardian #19 #20 #22 #23 #24, Next.js #46 (closed superseded Dependabot #37), feed-quality-gate #13, kci #11. Still stuck: margin-guardian #21 now conflicted (left for Dependabot to rebase), #11 edits workflows; analytics-service-toolkit #4-#10 have no CI runs; btc #7/#8 red on Docker build (fix #4 on hold); secure-commerce-hub #5/#6 and main red on Trivy security scan; accounting #8-#16 and kci #7 on hold.",
+  "errors": []
+}
