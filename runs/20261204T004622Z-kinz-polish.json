@@ -1,0 +1,23 @@
+{
+  "loop": "kinz-polish",
+  "run_url": "https://claude.ai/code/session_01FRg7pJW8aFFi1wpj4bzi4K",
+  "started": "2026-12-04T00:46:22Z",
+  "ended": "2026-12-04T01:10:30Z",
+  "status": "partial",
+  "prs_opened": 2,
+  "prs_merged": 0,
+  "prs_closed": 0,
+  "tests_added": 6,
+  "repos_touched": [
+    "kinz-margin-guardian-pipeline",
+    "feed-quality-gate"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/30",
+    "https://github.com/Kinz-org/feed-quality-gate/pull/14"
+  ],
+  "summary": "margin-guardian #30: API product default alert threshold follows DEFAULT_ALERT_THRESHOLD_PCT. feed-quality-gate #14: unreadable/missing feed file exits 2 with a one-line message. Both CI green with regression tests; merge was denied, so both wait for upkeep.",
+  "errors": [
+    "Merge denied by the session's permission classifier; not retried."
+  ]
+}
