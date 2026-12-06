@@ -1,0 +1,21 @@
+{
+  "loop": "kinz-ledger",
+  "run_url": "https://claude.ai/code/session_01FRg7pEBkRKQw64cia5TSk4",
+  "started": "2026-12-06T00:58:00Z",
+  "ended": "2026-12-06T00:51:00Z",
+  "status": "partial",
+  "prs_opened": 1,
+  "prs_merged": 0,
+  "prs_closed": 0,
+  "tests_added": 12,
+  "repos_touched": [
+    "kinz-accounting-analysis-20260623-102129"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-accounting-analysis-20260623-102129/pull/18"
+  ],
+  "summary": "Baseline green. get_token() (Shopify client-credentials exchange) had no test; PR #18 adds 12 test-only cases with urlopen faked (mutation-checked). CI green, but the merge was denied by the session permission check, so it waits for maintenance or Nassim. Eight figure-changing PRs (#8-#17) still on hold. Main session only, no Opus escalation.",
+  "errors": [
+    "Merge of accounting #18 denied by session permission check"
+  ]
+}
