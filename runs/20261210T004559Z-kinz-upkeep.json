@@ -1,0 +1,24 @@
+{
+  "loop": "kinz-upkeep",
+  "run_url": "https://claude.ai/code/session_01FRg7pHWUsvyJn9cwfHK3Ls",
+  "started": "2026-12-10T00:45:59Z",
+  "ended": "2026-12-10T00:51:10Z",
+  "status": "success",
+  "prs_opened": 0,
+  "prs_merged": 7,
+  "prs_closed": 0,
+  "tests_added": 0,
+  "repos_touched": [
+    "kinz-margin-guardian-pipeline"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/32",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/33",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/34",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/35",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/36",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/37"
+  ],
+  "summary": "Margin-guardian: merged agent PR #32 (PUT name validation + 2 tests) and Dependabot #33-#37 (#35 after one @dependabot rebase), all CI green. Still stuck, unchanged: Next.js Dependabot #47-#63 fail Security Scans (GITLEAKS_LICENSE not a Dependabot secret); btc #7/#8 red on Docker build (#4 hold); secure-commerce #5/#6 red (#7 hold); analytics-service-toolkit #4-#10 have no Actions runs; accounting #8-#17 and kci #7 on hold; margin-guardian #11 edits workflows.",
+  "errors": []
+}
