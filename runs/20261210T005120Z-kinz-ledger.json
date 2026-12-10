@@ -1,0 +1,19 @@
+{
+  "loop": "kinz-ledger",
+  "run_url": "https://claude.ai/code/session_01FRg7pHWUsvyJn9cwfHK3Ls",
+  "started": "2026-12-10T00:51:20Z",
+  "ended": "2026-12-10T00:54:30Z",
+  "status": "success",
+  "prs_opened": 1,
+  "prs_merged": 1,
+  "prs_closed": 0,
+  "tests_added": 16,
+  "repos_touched": [
+    "kinz-accounting-analysis-20260623-102129"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-accounting-analysis-20260623-102129/pull/20"
+  ],
+  "summary": "Baseline green. The ReadOnlyOdoo wrapper (where the read-only guard is enforced and every Odoo call is audit-logged) had no tests; PR #20 adds 16 test-only cases (mutation-checked), CI green, merged. Eight figure-changing PRs (#8-#17) still on hold for Nassim. Main session only, no Opus escalation.",
+  "errors": []
+}
