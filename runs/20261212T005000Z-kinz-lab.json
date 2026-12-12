@@ -1,0 +1,19 @@
+{
+  "loop": "kinz-lab",
+  "run_url": "https://claude.ai/code/session_01FRg7pGEvE68V7HmNM2byJZ",
+  "started": "2026-12-12T00:50:00Z",
+  "ended": "2026-12-12T01:05:58Z",
+  "status": "partial",
+  "prs_opened": 1,
+  "prs_merged": 0,
+  "prs_closed": 0,
+  "tests_added": 13,
+  "repos_touched": [
+    "btc-llm-sentiment"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/btc-llm-sentiment/pull/9"
+  ],
+  "summary": "btc-llm-sentiment #9 adds scripts/backtest_significance.py: bootstrap Sharpe CIs, Probabilistic Sharpe Ratio and P(beat buy-and-hold) for the backtest results. The judge returned VERIFIED (6/6) and tests, lint, security and ML smoke are green. It is not merged because the Docker build check was still running after 20 minutes, and that check has failed on every PR in this repo (#7, #8).",
+  "errors": []
+}
