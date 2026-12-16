@@ -1,0 +1,21 @@
+{
+  "loop": "kinz-polish",
+  "run_url": "https://claude.ai/code/session_01FRg7pEcCqNUKsXZrcKhyqB",
+  "started": "2026-12-16T00:52:00Z",
+  "ended": "2026-12-16T00:52:24Z",
+  "status": "success",
+  "prs_opened": 2,
+  "prs_merged": 2,
+  "prs_closed": 0,
+  "tests_added": 13,
+  "repos_touched": [
+    "feed-quality-gate",
+    "kinz-margin-guardian-pipeline"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/feed-quality-gate/pull/17",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/40"
+  ],
+  "summary": "feed-quality-gate #17 merged: an empty CSV, broken JSON or fake Parquet now exits 2 with one line instead of 1 with a traceback (8 test cases). margin-guardian #40 merged: JWTs must carry exp and sub, and a token with no role is no longer treated as admin (5 tests). Other rotation repos skipped for open loop PRs.",
+  "errors": []
+}
