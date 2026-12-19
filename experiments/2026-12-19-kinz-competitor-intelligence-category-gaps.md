@@ -23,3 +23,15 @@ Branch: `claude/loop-creative-20261219-category-gaps` · Loop: `kinz-lab`
 4. `python scripts/kinz_category_gaps.py --kinz <csv>` against a database file with no tables
    exits 2 with a message naming `init_db`, and prints no Python traceback.
 5. The full suite (`python -m pytest tests/`) and `ruff check .` pass, and the PR's CI is green.
+
+## Verdict (fresh Opus judge, run against c333dd6)
+
+**VERIFIED**: 5/5 checks pass. PR: https://github.com/Kinz-org/kinz-competitor-intelligence/pull/14 (merged).
+
+1. PASS: `--demo` exits 0 with DATABASE_URL pointing at a nonexistent path; `src.database` is never imported. 8 rows: Shampoing gap 4, Gommage gap 2, Masque gap 2, Huile/Savon/Hydrolat covered, Beurre/Coffret KINZ only.
+2. PASS: 11 tests passed. The judge read them: (a) a KINZ competitor's category is excluded and comes back with `exclude=()`; (b) an inactive competitor's category is absent; (c) Beurre is `KINZ only` with 0 competitors; (d) products from A, A, "a " and B give competitors == 2 and products == 4.
+3. PASS: scratch DB with `init_db()` and seeded rows; the CSV header is exactly `category,status,competitors,products,median_tnd,kinz_products`; KINZ and inactive rows were left out.
+4. PASS: an empty sqlite file gives exit 2, no traceback, and the stderr names `init_db()` and `--demo`.
+5. PASS: full suite 727 passed, `ruff check .` clean, CI Lint and Tests success.
+
+Side note from the judge: an empty sqlite file grows to 4 KB on connect (WAL pragma in src/database.py) but still has no tables. Harmless.
