@@ -1,0 +1,19 @@
+{
+  "loop": "kinz-ledger",
+  "run_url": "https://claude.ai/code/session_01FRg7pE2SKbpo2HqHjEbTpH",
+  "started": "2026-12-20T00:50:05Z",
+  "ended": "2026-12-20T00:52:03Z",
+  "status": "success",
+  "prs_opened": 1,
+  "prs_merged": 0,
+  "prs_closed": 0,
+  "tests_added": 5,
+  "repos_touched": [
+    "kinz-accounting-analysis-20260623-102129"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-accounting-analysis-20260623-102129/pull/23"
+  ],
+  "summary": "Baseline green. Six report lines presented tva_net_due_tnd (collected minus deductible over the whole extract) as one monthly declaration's amount to remit, and would have said to remit a negative figure; PR #23 words it via build_tva_position() with 5 tests. Text only, labelled hold for Nassim. Nine report-text PRs (#8-#17, #23) now on hold. Done in the main session, no subagent.",
+  "errors": []
+}
