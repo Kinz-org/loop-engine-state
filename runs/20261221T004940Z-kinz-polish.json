@@ -1,0 +1,15 @@
+{
+  "loop": "kinz-polish",
+  "run_url": "https://claude.ai/code/session_01FRg7pEPuuQ7xb9FLuw65pT",
+  "started": "2026-12-21T00:49:40Z",
+  "ended": "2026-12-21T00:54:00Z",
+  "status": "success",
+  "prs_opened": 2, "prs_merged": 2, "prs_closed": 0, "tests_added": 10,
+  "repos_touched": ["kinz-margin-guardian-pipeline", "Next.js-SaaS"],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/46",
+    "https://github.com/Kinz-org/Next.js-SaaS/pull/69"
+  ],
+  "summary": "Next.js-SaaS #69 merged: the auth callback and login page no longer follow an off-site or javascript: ?redirect= after sign-in (9 tests). margin-guardian #46 merged: PUT /thresholds now updates updated_at (1 test); list refilled with a real bug where a 0% threshold is checked as 40%. kci and secure-commerce skipped for open loop PRs.",
+  "errors": []
+}
