@@ -1,0 +1,21 @@
+{
+  "loop": "kinz-polish",
+  "run_url": "https://claude.ai/code/session_01FRg7pHMfYwrSsyBZoSUDd7",
+  "started": "2026-12-23T00:52:00Z",
+  "ended": "2026-12-23T01:05:36Z",
+  "status": "success",
+  "prs_opened": 2,
+  "prs_merged": 2,
+  "prs_closed": 0,
+  "tests_added": 3,
+  "repos_touched": [
+    "feed-quality-gate",
+    "kinz-margin-guardian-pipeline"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/feed-quality-gate/pull/19",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/47"
+  ],
+  "summary": "feed-quality-gate #19 merged: CSV id_column is read as text, so report ids keep leading zeros (2 tests). margin-guardian #47 merged: /products/margins/latest returns each product's own latest row (1 test). analytics-service-toolkit, btc and kci skipped because they have open loop PRs.",
+  "errors": []
+}
