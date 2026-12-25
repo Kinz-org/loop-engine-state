@@ -1,0 +1,20 @@
+{
+  "loop": "kinz-upkeep",
+  "run_url": "https://claude.ai/code/session_01FRg7pFtfZyqMbC4AsNEvv6",
+  "started": "2026-12-25T00:46:23Z",
+  "ended": "2026-12-25T00:51:28Z",
+  "status": "success",
+  "prs_opened": 0,
+  "prs_merged": 4,
+  "prs_closed": 0,
+  "tests_added": 0,
+  "repos_touched": ["kinz-margin-guardian-pipeline"],
+  "pr_urls": [
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/48",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/49",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/50",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/51"
+  ],
+  "summary": "margin-guardian Dependabot #48 (ruff), #49 (python-multipart), #51 (fastapi) merged green; #50 (uvicorn) conflicted, rebased by Dependabot, merged green. Still stuck: Next.js #79 (@ai-sdk/react 4, chat UI migration); btc #7/#8/#9 pending #4 (hold, ci.yml); secure-commerce main red, #5/#6 pending #7 (hold, ci.yml); analytics-service-toolkit #4-#10 no Actions runs; accounting #8-#23 and kci #7 on hold; margin-guardian #11 edits workflows.",
+  "errors": []
+}
