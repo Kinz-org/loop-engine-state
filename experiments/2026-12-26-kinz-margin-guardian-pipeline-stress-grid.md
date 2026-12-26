@@ -36,3 +36,14 @@ Repo: Kinz-org/kinz-margin-guardian-pipeline. Branch: `claude/loop-creative-2026
    error message and no Python traceback.
 6. `ruff check .` is clean and `pytest tests/ -q` passes on the branch (no new failures or
    skips compared with `main`).
+
+## Verdict (fresh Opus judge, 2026-12-26): VERIFIED
+
+PR: https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/52 (branch at e069472).
+
+1. **PASS.** `pytest tests/test_stress.py -q` gives 130 passed (18 test functions, parametrized).
+2. **PASS.** The judge's own snippet against `compute_product_margins` (40%, 0.85, seed-42 prices): no alert at the ceiling (B2B margin exactly 40.0), an alert at ceiling + 0.001 (B2B 39.99) for all five products. Ceilings: Argan 13.100, Prickly Pear 29.401, Black Seed 11.623, Rosemary 9.361, Coffret 38.658.
+3. **PASS.** `--seed 42` exits 0, prints 5 product rows with a COGS ceiling column and a 6×5 grid. The 0%/0% cell is 1/5; `demo.py --seed 42` marks exactly 1 row ALERT (Argan Oil 100ml).
+4. **PASS.** The judge recomputed all 30 JSON grid cells directly with the engine: 0 mismatches. Counts never decrease along either axis.
+5. **PASS.** Both inputs exit 2 with one `error: …` line and no traceback.
+6. **PASS.** `ruff check .` is clean. The branch gives 357 passed and 1 skipped; `origin/main` gives 227 passed and the same skip (`astk` not installed).
