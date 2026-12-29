@@ -3,6 +3,112 @@
 Updated by the `kinz-competitor-analyst` scheduled task. Same headings every
 run so diffs are meaningful; counts first, then the specific rows that changed.
 
+## Run: 2026-12-29
+
+**Fresh data.** The 2026-12-28 scheduled scrape (run 52261137270, `main` at
+dd4e412) succeeded in all three jobs and refreshed the `weekly-scrape-data`
+release: "Last updated 2026-12-28 09:30 UTC" (about 15 hours old at check
+time). **The 2026-12-22 market-watch run did not happen**, so the
+2026-12-21 snapshot was never checked (its scrape run 50755911538 was green;
+the release now holds only the 12-28 DB). Changes below are against the
+2026-12-15 run (2026-12-14 data), two weeks back.
+
+### State
+- Competitors: 77 total, 77 active, 49 active with a website. *(unchanged)*
+- Products: **1,293** (1,264 priced), across 8 of 77 competitors.
+  *(was 1,288 / 1,259 across 8)*
+- Price history: 1,264 rows, one snapshot (2026-12-28). *(still no history
+  carried across weeks)*
+- Newest `products.scraped_at`: 2026-12-28 10:19 (as stored). *(new week)*
+- Catalogues: BIO TUNISIA MAHDIA 1,035 (+8), BAHIA COSMETIC 98, HERBÉOS 77
+  (−5), FLORAISON 43 (+2), Asmin 15, BAYA BEAUTY 13, BIO VALLEY 7, AZATIM 5.
+  BIOMED and AGROLINE still absent.
+
+### Scrape coverage
+- `scraping_logs`: 25 rows, all 2026-12-28, 10 `success`, 15 `failed`
+  *(unchanged split)*. All 25 are batch-1 competitors.
+- Failures: 11 `NS_ERROR_UNKNOWN_HOST` (**BIO GATRANA new**, BIOMED left
+  the list), 1 timeout (HERBES DE TUNISIE), 1 `NS_ERROR_NET_RESET` (GREEN
+  ALOE), 1 parked domain (HEAVENLY BIO), **new: LABO DES SENTEURS `HTTP 403`**
+  (used to log a false `success` with 0 products).
+- **Zero-product scrapes logged as `success`: AGROLINE (DERMAFIG) and
+  BIOMED** *(changed: AGROLINE was HTTP 402 last run, now back to false
+  success; BIOMED was unknown host, now resolves but yields nothing)*. Cause
+  unchanged: `scripts/manual_scrape.py` ~line 280 adds
+  `ScrapingLog(status="success")` unconditionally. Proposed fix
+  (agent-fixable, with a test): log `status="empty"` (or `failed` with
+  `error_message="0 products"`) when `result.product_count == 0`.
+- 41 of 49 active competitors with a website have no products *(unchanged)*;
+  24 have no `scraping_logs` row at all — still exactly the batch-2 list.
+- **Batch-2 persistence bug: still present, confirmed in this week's log**
+  (job 161627191970). Batch 2 scraped **359 products** — ORGANICA 136,
+  KARINA 69, ECOVILLAGE 64, STÉ KINZ (kinzoils.com) 40, MELIORA 14, PUNICA
+  13, TVH 11, RIVILIA 7, NURESSENCE 5 — and the published DB holds none of
+  them. Cause and fix unchanged: `.github/workflows/scrape.yml` lines
+  ~220-231 call `scrape_multiple_competitors()` from an inline `python -c`
+  with `.offset(25)` that never saves; replace with
+  `python scripts/manual_scrape.py --type web --offset 25`. (`scrape.yml`
+  last changed 2026-08-02.)
+- New in batch 2 (not persisted anyway): **PERFECT BIO now `HTTP 404`**
+  (it gave ~126 products on 12-14) and PHYTOESSENTIA `HTTP 403`. MED EXOIL
+  and NOPALISSE NATURE still `SSL_ERROR_BAD_CERT_DOMAIN`. Nothing to fix in
+  code.
+- Playwright: pip and `npx` both installed **1.66.1**, no mismatch. PR #7
+  (fix, `hold`) still open.
+
+### Data quality
+- missing price 29 · missing category 161 · missing description 16
+  *(all unchanged)* · price = 0: 0 · prices < 1 or > 1,000 TND: 0.
+- Unpriced: FLORAISON 16/43 *(was 14/41)*, BIO VALLEY 7/7, BIO TUNISIA
+  MAHDIA 3, HERBÉOS 2, BAHIA 1. BAYA BEAUTY now fully priced *(was 2)*.
+- **Non-products with neither price nor URL: 12 rows** *(was 13)*.
+  FLORAISON 7 ("Vente30%", "Dans le duo", "Dans le pack", "Dans la gamme",
+  "Commandez Maintenant", "Les soins les plus choisis…", **"Épuisé" (new)**;
+  "Floraison" gone), BIO VALLEY 3 (numbered marketing bullets), HERBÉOS 2
+  ("Fermer", truncated SERENITY mist title). Cause unchanged:
+  `src/scrapers/web_scraper.py` accepts candidates with neither price nor
+  `product_url`. Proposed fix: drop such candidates before saving, with a
+  test using these strings.
+- Pagination regression: **not present** (no competitor at exactly 100).
+- **FLORAISON cluster moved: the 350 TND cluster is gone, replaced by
+  150.0 TND ×9** — and the 9 include a `/blogs/news/` post, a card titled
+  "Meilleures ventes", a `/collections/offres-fin-annee` URL, a rose
+  hydrolate and a single oil at the same price. Same page-level-price bug
+  (a listing page's price applied to every card), now on a different page.
+  Proposed fix in `src/scrapers/web_scraper.py`: when one listing page
+  yields ≥5 cards with an identical price and the cards' product URLs
+  differ, treat the price as page-level and drop it (set NULL), with a test
+  built from these rows. BAHIA 20 ×16 / 30 ×11 / 25 ×9 and BIO TUNISIA
+  MAHDIA 40.55 ×10 still look like genuine price points.
+- `/blogs/` pages saved as products: 2 at FLORAISON *(unchanged)*.
+
+### Price movements
+- Not measurable: one snapshot (2026-12-28), 0 products with more than one
+  recorded price.
+
+### Workflow health
+- `scrape.yml`: **2026-12-28 ✅** · **2026-12-21 ✅** · 2026-12-14 ✅ ·
+  2026-12-07 ✅ · 2026-11-30 ✅. "Success" still hides the batch-2 data loss.
+- `main` moved: #14 (category gap report) and #15 (UTC look-back windows)
+  merged. CI on `main` (dd4e412): Tests and Lint green.
+
+### Needing owner decision
+1. **CRITICAL, unchanged: batch 2 saves nothing** — the 24 N-Z competitors,
+   including KINZ's own kinzoils.com, have been missing from every weekly
+   release (359 products thrown away this week). Edit the batch-2 step in
+   `scrape.yml` (~lines 220-231) to
+   `python scripts/manual_scrape.py --type web --offset 25`.
+2. **Merge PR #7** (Playwright via `python -m playwright`): versions matched
+   again, but the drift will recur.
+   https://github.com/Kinz-org/kinz-competitor-intelligence/pull/7
+3. Seed hygiene: 11 competitors fail on unknown hosts (batch 1), plus
+   PERFECT BIO now 404 in batch 2; mark the dead ones `"is_active": false`
+   in the seed and the `COMPETITORS_SEED_JSON` secret.
+4. Price history: decide whether the release should keep history across
+   weeks.
+
+---
+
 ## Run: 2026-12-15
 
 **Fresh data.** The 2026-12-14 scheduled scrape (run 49335279872, `main` at
@@ -437,75 +543,3 @@ every number below is the 2026-11-02 snapshot again.
    `python scripts/manual_scrape.py --type web --offset 25` (can go in the
    same edit as #1).
 3. Price history: decide whether the release should keep history across weeks.
-
-## Run: 2026-11-03
-
-The 2026-11-02 scheduled scrape (run 41378690899) succeeded and refreshed the
-`weekly-scrape-data` release (2026-11-02 03:18 UTC). `main` is unchanged since
-last run (7a19a85), so `scrape.yml` batch 2 still saves nothing.
-
-### State
-- Competitors: 77 total, 77 active, 49 active with a website. *(unchanged)*
-- Products: **1,312** (1,280 priced), across 10 of 77 competitors.
-  *(was 1,344 / 1,322 across 10)*
-- Price history: 1,280 rows, one snapshot (2026-11-02). The DB is still rebuilt
-  from scratch each week.
-- Newest `products.scraped_at`: 2026-11-02 04:04 (as stored).
-- Catalogues: BIO TUNISIA MAHDIA 1,025, BAHIA COSMETIC (Elboshra) 98,
-  HERBÉOS **79** *(was 87)*, FLORAISON **44** *(was 61)*, AGROLINE **24**
-  *(was 30)*, Asmin 15, BAYA BEAUTY 13, BIO VALLEY 7, AZATIM 5, BIOMED **2**
-  *(was 3)*. Three catalogues shrank by 8-17 products in one week; that is
-  either real delistings or partial scrapes, and one snapshot cannot tell which.
-
-### Scrape coverage
-- `scraping_logs`: 25 rows, all batch 1 (all stamped 03:04 UTC, the end of the
-  batch-1 step): 12 `success`, 13 `failed` (10× `NS_ERROR_UNKNOWN_HOST`, one
-  timeout, one `NS_ERROR_NET_RESET`, one parked domain). *(same split)*
-- BIO GATRANA and LABO DES SENTEURS again logged `success` with 0 products.
-- 39 of 49 active competitors with a website have no products *(unchanged)*;
-  **24 have no `scraping_logs` row** — all of batch 2.
-- **Batch-2 persistence bug: still happening.** "Run scraper (Batch 2 —
-  competitors 26-49)" ran 12 min 47 s (03:05:55-03:18:42) and reported
-  success, yet nothing from it reached the DB. `.github/workflows/scrape.yml`
-  on `main` lines ~220-231 still run the inline `python -c` with `.offset(25)`
-  that never writes. Owner-only fix: replace that step with
-  `python scripts/manual_scrape.py --type web --offset 25` (the flag exists
-  since PR #3).
-
-### Data quality
-- missing price **32** · missing category 163 · missing description 17 ·
-  price = 0: 0. *(was 22 / 163 / 17 / 0)*. Missing prices by competitor:
-  FLORAISON 14, BIO VALLEY 7 (all of its products), BIO TUNISIA MAHDIA 5,
-  AGROLINE 2, BIOMED 2, BAHIA 1, HERBÉOS 1.
-- **Pagination regression: not present.** No competitor has exactly 100 products.
-- FLORAISON: the **11× 350.0 TND** cluster is still there *(unchanged)*, and
-  it is also that competitor's maximum price. Still **3** `/blogs/news/...`
-  pages scraped as products. Proposed fix (unchanged): skip any `product_url`
-  containing `/blogs/` before saving, with a test.
-- **AGROLINE 3,075 TND outlier: gone this week** *(changed)*. The "Crème de
-  jour hydratante SPF 30" row is not in the catalogue at all (AGROLINE now
-  25-135 TND, 24 products), so the decimal-separator bug is not fixed, just not
-  triggered. Keep the proposed QA check (flag a price >10× the competitor's
-  median); no product crosses it this week.
-- BAHIA COSMETIC clusters (16× 20.0, 11× 30.0, 9× 25.0) and BIO TUNISIA MAHDIA
-  clusters of 8 (6.85, 25.0, 38.2, 40.0) look like real round price points in
-  large catalogues. *(unchanged)*
-
-### Price movements
-- Not measurable, same structural limit: one `price_history` snapshot per
-  release. Keeping last week's DB (or appending `price_history` across weeks)
-  is needed first.
-
-### Workflow health
-- `scrape.yml`: 2026-11-02 ✅ · 2026-10-26 ✅ · 2026-10-19 ✅ · 2026-10-12 ❌
-  (Playwright drift). Only 4 runs exist in Kinz-org. CI on `main`: green.
-- Lines 85 and 176 still run `npx playwright install --with-deps firefox`.
-
-### Needing owner decision
-1. **CRITICAL, unchanged: batch 2 saves nothing.** Change the batch-2 step in
-   `scrape.yml` (~lines 220-231) to
-   `python scripts/manual_scrape.py --type web --offset 25`.
-2. Playwright drift: `npx playwright install` → `python -m playwright install`
-   in `scrape.yml` (lines 85, 176).
-3. Price history: decide whether the release should keep history across weeks;
-   without it, price movements and catalogue shrinkage cannot be checked.
