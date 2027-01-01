@@ -1,0 +1,21 @@
+{
+  "loop": "kinz-polish",
+  "run_url": "https://claude.ai/code/session_01FRg7pJ79x2qfYMqna9VzMb",
+  "started": "2027-01-01T00:53:57Z",
+  "ended": "2027-01-01T01:00:06Z",
+  "status": "success",
+  "prs_opened": 2,
+  "prs_merged": 2,
+  "prs_closed": 0,
+  "tests_added": 9,
+  "repos_touched": [
+    "feed-quality-gate",
+    "kinz-margin-guardian-pipeline"
+  ],
+  "pr_urls": [
+    "https://github.com/Kinz-org/feed-quality-gate/pull/21",
+    "https://github.com/Kinz-org/kinz-margin-guardian-pipeline/pull/60"
+  ],
+  "summary": "feed-quality-gate #21 merged: freshness now reports timestamps that fail to parse (4 tests); added an item for mixed ISO formats read as stale. margin-guardian #60 merged: PUT /products clears nullable fields on explicit null and refuses null on required ones (5 tests). analytics, btc, kci skipped for open loop PRs.",
+  "errors": []
+}
