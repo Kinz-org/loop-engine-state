@@ -33,3 +33,15 @@ shelf price alone.
    one-line hint instead of a traceback. Tested.
 5. `pytest -q` (whole suite) and `ruff check .` both pass, and CI (Tests and Lint) is green
    on the PR head commit.
+
+## Verdict (fresh Opus judge, given only repo path, branch and this file)
+
+**VERIFIED**: all 5 checks PASS.
+
+1. PASS: `--demo` exits 0 under `env -i` and with `socket.connect` patched to fail; `src.database` never imported. Different-size rows checked by hand: figue 30 ml @149 = 496.67/100ml vs 15 ml @95 = 633.33, ratio 1.28; argan 50 ml @39 = 78 vs 100 ml @45 = 45, ratio 0.58; hydrolat 17 vs 11, ratio 0.65.
+2. PASS: tests `test_rivals_only_from_the_same_category`, `test_kinz_own_competitor_row_is_never_a_rival`, `test_no_shared_word_means_no_rival_not_an_arbitrary_one`. Judge's own inputs: filler-only or size-only overlap gives no rival; accents folded; "Kinz Oils", "les produits KINZ", "Kinzou" excluded; cross-category ignored. Caveat: `--exclude X` replaces the default `kinz` exclusion (documented behaviour).
+3. PASS: parametrised size tests plus judge's own (2 l, 1,5L, 75CL, 250G, 0.5KG, 100 gr); no-size row shows "-"; no ratio between ml and g.
+4. PASS: no write calls in the module (guarded by a test); scratch DB sha256 unchanged after `--kinz ... --csv`, CSV header + correct rows, KINZ competitor excluded; uninitialised DB exits 2 with the error plus a hint, no traceback (two lines, not literally one).
+5. PASS: 768 passed, `ruff check .` clean; CI Lint and Tests success on 3e4b2f2.
+
+Merged as https://github.com/Kinz-org/kinz-competitor-intelligence/pull/16 (squash 3d68f1b).
